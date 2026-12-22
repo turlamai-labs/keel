@@ -147,7 +147,7 @@ this module records them and never enforces them.
 
 @defmodule[keel/cli]
 
-@defproc[(operations-cli [table operation-table?] [argv (or/c vector? list?)] [#:program string?] [#:version string? ""] [#:out output-port? (current-output-port)]) exact-nonnegative-integer?]{Runs one command line against the table, writes JSON to @racket[out] and returns the exit code; the caller decides whether to exit. With no arguments or @litchar{--help} it lists the operations. With an operation name and @litchar{--help} it describes that operation. Otherwise it calls the operation with @litchar{key=value} arguments and an optional @litchar{--in file} holding a JSON object (@litchar{-} reads stdin); later arguments override the file.}
+@defproc[(operations-cli [table operation-table?] [argv (or/c vector? list?)] [#:program program string?] [#:version version string? ""] [#:out out output-port? (current-output-port)]) exact-nonnegative-integer?]{Runs one command line against the table, writes JSON to @racket[out] and returns the exit code; the caller decides whether to exit. With no arguments or @litchar{--help} it lists the operations. With an operation name and @litchar{--help} it describes that operation. Otherwise it calls the operation with @litchar{key=value} arguments and an optional @litchar{--in file} holding a JSON object (@litchar{-} reads stdin); later arguments override the file.}
 
 Arguments typed as @racket[Int64], @racket[Float64] and @racket[Bool] parse from their literal text, @racket[String] arguments are taken literally, enum references read as bare words, and every other type is read as JSON text. Output is always JSON: the result on success, or @litchar{{"error":{"code","message","data"}}} on failure.
 
