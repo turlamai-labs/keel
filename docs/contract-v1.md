@@ -90,6 +90,47 @@ ordinary Keel value, and `encode-app-schema` applies the value codec above.
 The top-level `contract` field is `1`; consumers must reject unsupported
 contract numbers rather than guessing.
 
+## Checking values against types
+
+`keel/check` decides whether a value fits a schema type. The rules are part of
+the schema vocabulary:
+
+- Scalars: `Null` and `Unit` accept only the canonical null; `Bool` accepts
+  booleans; `Int64` accepts exact integers in signed 64-bit range; `Float64`
+  accepts finite inexact reals; `String` accepts strings; `Bytes` accepts byte
+  strings; `Value` accepts any Keel value; `Error` accepts structured errors.
+- `list-type` accepts a list whose every element fits the element type;
+  `map-type` accepts a canonical map whose every value fits the value type.
+- `optional-type` accepts the canonical null as absence, otherwise the element
+  type applies.
+- A reference to a record accepts a canonical map that has exactly the declared
+  fields, with optional fields allowed to be absent. Records are closed: an
+  undeclared key does not match. A reference to an enum accepts a string that is
+  one of the declared cases. A reference to an unknown name is an error.
+
+`type-mismatch` returns the first mismatch with its path from the value root
+and the expected type; paths are a list of segments in which list positions
+appear as `[n]`.
+
+## Operations
+
+`keel/operation` pairs each `schema-command` with a description, a permission
+level and a handler. A table resolves references against one `app-schema`.
+`call-operation` validates the input map before calling the handler: every
+key must be a declared parameter, every required parameter must be present, and
+every value must fit its type. Failures are reported with stable codes:
+`invalid-args` (data names `parameter` and `reason` of `unknown`, `missing` or
+`type`), `unknown-operation` (data names `name`) and `internal-error` (the
+handler returned a value that does not fit the declared result type). A handler
+signals a business failure by returning a structured error whose code is one
+of the command's declared error codes. Permissions (`read`, `write`,
+`sensitive`) are recorded by the table and enforced by the application.
+
+`keel/json` writes Keel values as JSON with map keys in UTF-8 byte order and
+reads JSON back without changing integer or decimal types. `keel/cli` exposes a
+table as a command line whose output is always JSON and whose exit codes are
+0 (success), 1 (operation failed) and 2 (usage).
+
 ## Evolution
 
 Existing tags and golden bytes never change within v1. An additive tag still
