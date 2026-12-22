@@ -4,8 +4,10 @@
 
 Keel is the family's application contract, independent of UI frameworks,
 platforms, and transports: one value model, one canonical byte encoding, one structured-error
-shape, one lifecycle vocabulary, one transport-neutral schema vocabulary, and
-one compatibility corpus. It depends on nothing beyond `base`. It does not
+shape, one lifecycle vocabulary, one transport-neutral schema vocabulary, one
+compatibility corpus, and the operation table that command line and MCP
+adapters expose. It depends on nothing beyond `base` and the core `json`
+collection. It does not
 own UI controls, transport frames, process embedding, HTTP, WebView
 messaging, or platform policy. Keep UI and carrier dependencies in the
 consuming runtimes and adapters. Consumers must reference published
@@ -24,10 +26,14 @@ budgets) without an explicit contract-version decision.
 
 ## Source map
 
-- `keel/`: the library (values, encoding, errors, schemas)
+- `keel/`: the library (values, encoding, errors, schemas, type checking, operations, JSON text, command line)
 - `keel-test/`: behavior and rejection tests, golden corpus (private `keel-test` collection, not the shared `tests` one)
 - `docs/`: normative contract text
 - `site/`: keel.jrtx.site contract homepage
+
+`keel/json` and `keel/cli` use the core `json` collection, which ships with
+every Racket installation; it is not a package dependency and stays out of
+`info.rkt` deps.
 
 ## Required validation
 

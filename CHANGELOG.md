@@ -8,6 +8,23 @@ contract version is governed separately by the compatibility rules in
 
 ## [Unreleased]
 
+### Added
+
+- Add `keel/check`: value checking against schema types. Records are closed,
+  optional fields may be absent, references resolve against one app schema,
+  and the first mismatch reports its path and expected type.
+
+- Add `keel/json`: deterministic JSON text for Keel values (map keys in UTF-8
+  byte order, integers exact, decimals inexact) with strict reading.
+
+- Add `keel/operation`: the operation table shared by command line and MCP
+  adapters. Each operation is a schema-command with a description, a
+  permission level and a handler; calls validate input, check the result type
+  and report `invalid-args`, `unknown-operation` and `internal-error`.
+
+- Add `keel/cli`: a command line over an operation table with JSON output and
+  exit codes 0, 1 and 2.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

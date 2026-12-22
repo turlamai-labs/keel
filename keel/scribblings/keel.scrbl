@@ -1,6 +1,6 @@
 #lang scribble/manual
 
-@(require (for-label racket/base keel keel/semver keel/update-contract keel/update-manifest keel/update-manifest-codec keel/update-signature))
+@(require (for-label racket/base keel keel/check keel/cli keel/json keel/operation keel/semver keel/update-contract keel/update-manifest keel/update-manifest-codec keel/update-signature))
 
 @title[#:tag "keel"]{Keel: Neutral Contracts for Racket Desktop Runtimes}
 
@@ -95,6 +95,65 @@ The scalar descriptors are @racket[Null], @racket[Bool], @racket[Int64],
 @racket[reference-type]. Definitions use @racket[schema-field],
 @racket[schema-record], @racket[schema-enum], @racket[schema-parameter],
 @racket[schema-command], @racket[schema-event], and @racket[schema-state].
+
+@section[#:tag "keel-check"]{Checking values against types}
+
+@defmodule[keel/check]
+
+A schema type names a shape; checking decides whether a value fits it.
+Records are closed: a map with a key the record does not declare does not
+match. References resolve against the records and enums of one
+@racket[app-schema?].
+
+@defproc[(app-value-matches-type? [type schema-type?] [value app-value?] [schema app-schema?]) boolean?]{Reports whether @racket[value] fits @racket[type].}
+@defproc[(check-app-value [type schema-type?] [value app-value?] [schema app-schema?] [who symbol? 'check-app-value]) app-value?]{Returns @racket[value] when it fits; otherwise raises @racket[exn:fail?] naming the path and expected type of the first mismatch.}
+@defproc[(type-mismatch [type schema-type?] [value app-value?] [schema app-schema?] [path (listof string?) '()]) (or/c #f mismatch?)]{Returns @racket[#f] or the first mismatch.}
+@defstruct*[mismatch ([path (listof string?)] [expected string?])]{One failed check.}
+@defproc[(type->string [type schema-type?]) string?]{A short diagnostic name such as @racket["(Listof String)"].}
+
+@section[#:tag "keel-json"]{JSON text}
+
+@defmodule[keel/json]
+
+@defproc[(write-app-json [value app-value?] [out output-port? (current-output-port)]) void?]{Writes one line of JSON with map keys in UTF-8 byte order, so the same value always produces the same text. Byte strings have no JSON form and are rejected; structured errors are written as objects with @racket["code"], @racket["message"] and @racket["data"].}
+@defproc[(app-value->json-string [value app-value?]) string?]{The same text as a string.}
+@defproc[(read-app-json [in input-port? (current-input-port)]) app-value?]{Reads exactly one JSON value and rejects trailing content. JSON @litchar{null} becomes @racket[app-null], arrays become lists and objects become canonical maps with string keys. Integers stay exact and decimals stay inexact.}
+@defproc[(json-string->app-value [text string?]) app-value?]{Reads one JSON value from a string.}
+
+@section[#:tag "keel-operation"]{Operations}
+
+@defmodule[keel/operation]
+
+An operation is one use case an application exposes to agents and scripts:
+a @racket[schema-command?] plus a description, a permission level and a
+handler. Command line and MCP adapters are thin layers over the same
+table. Permissions are data for the application's own authorization policy;
+this module records them and never enforces them.
+
+@defstruct*[operation ([command schema-command?] [description string?] [permission permission?] [handler procedure?])]{One operation. The handler receives a canonical map of the supplied arguments and returns an app-value, or an @racket[app-error?] for a business failure.}
+@defstruct*[operation-table ([schema app-schema?] [operations hash?])]{Operations keyed by name, paired with the schema their references resolve against. Build it with @racket[make-operation-table].}
+@defstruct*[call-result ([ok? boolean?] [value app-value?])]{The outcome of one call: a result when @racket[ok?] is true, otherwise an @racket[app-error?].}
+@defthing[permissions (listof symbol?)]{The permission levels: @racket['read], @racket['write] and @racket['sensitive].}
+@defproc[(permission? [value any/c]) boolean?]{Recognizes a permission level.}
+@defproc[(make-operation [name schema-name?] [parameters (listof schema-parameter?)] [result schema-type?] [error-codes (listof app-error-code?) '()] [#:description string? ""] [#:permission permission? 'read] [#:handler handler procedure?]) operation?]{Builds the command descriptor and the operation together.}
+@defproc[(make-operation-table [operations (listof operation?)] [schema app-schema? (make-app-schema "operations" 0)]) operation-table?]{Rejects duplicate names. Pass the application's schema when parameters or results reference its records or enums.}
+@defproc[(operation-table-names [table operation-table?]) (listof string?)]{Sorted operation names.}
+@defproc[(lookup-operation [table operation-table?] [name string?]) (or/c operation? #f)]{Finds one operation.}
+@defproc[(call-operation [table operation-table?] [name string?] [input app-value?]) call-result?]{Validates @racket[input] against the parameters, calls the handler, and checks the result against the declared result type. Argument problems are reported as @racket{invalid-args}; an unknown name as @racket{unknown-operation}; a result of the wrong type as @racket{internal-error}. A @racket[Unit] result normalizes to @racket[app-null].}
+@defproc[(operation->app-value [operation operation?]) app-value?]{The introspection value: name, description, permission, parameters with types and optionality, result type and declared error codes.}
+@defproc[(operation-table->app-value [table operation-table?]) (listof app-value?)]{Introspection values sorted by name.}
+
+@section[#:tag "keel-cli"]{Command line}
+
+@defmodule[keel/cli]
+
+@defproc[(operations-cli [table operation-table?] [argv (or/c vector? list?)] [#:program program string?] [#:version version string? ""] [#:out out output-port? (current-output-port)]) exact-nonnegative-integer?]{Runs one command line against the table, writes JSON to @racket[out] and returns the exit code; the caller decides whether to exit. With no arguments or @litchar{--help} it lists the operations. With an operation name and @litchar{--help} it describes that operation. Otherwise it calls the operation with @litchar{key=value} arguments and an optional @litchar{--in file} holding a JSON object (@litchar{-} reads stdin); later arguments override the file.}
+
+Arguments typed as @racket[Int64], @racket[Float64] and @racket[Bool] parse from their literal text, @racket[String] arguments are taken literally, enum references read as bare words, and every other type is read as JSON text. Output is always JSON: the result on success, or @litchar{{"error":{"code","message","data"}}} on failure.
+
+@defthing[exit-ok exact-nonnegative-integer?]{0: the operation succeeded.}
+@defthing[exit-operation-error exact-nonnegative-integer?]{1: the operation failed or rejected its arguments.}
+@defthing[exit-usage-error exact-nonnegative-integer?]{2: the command line itself was wrong.}
 
 @section{Schema compatibility}
 
