@@ -5,13 +5,15 @@
 ;;   prog --help                         list operations
 ;;   prog <operation> --help             show one operation's parameters
 ;;   prog <operation> key=value ...      call with typed arguments
+;;   prog <operation> --key value ...   the same call in flag form
 ;;   prog <operation> --in file.json     call with a JSON object (or "-" for stdin)
 ;;
 ;; Output is always JSON on stdout: the result on success, or
 ;; {"error":{"code","message","data"}} on failure. Exit codes: 0 success,
 ;; 1 the operation failed, 2 the command line was wrong. Arguments typed as
 ;; Int64, Float64 and Bool parse from their literal text; String arguments
-;; are taken literally; every other type is read as JSON text.
+;; are taken literally; every other type is read as JSON text. Both argument
+;; spellings mean the same thing: `key=value`, `--key value` and `--key=value`.
 
 (require racket/port
          racket/string
@@ -111,6 +113,18 @@
   (define parameters
     (for/hash ([parameter (in-list (schema-command-parameters (operation-command operation)))])
       (values (schema-parameter-name parameter) parameter)))
+  ;; Parses one `key text` pair into `input`; an unknown key or a bad
+  ;; literal comes back as an app-error.
+  (define (with-parameter input key text)
+    (define parameter (hash-ref parameters key #f))
+    (cond
+      [(not parameter) (usage-error "unknown parameter" "parameter" key)]
+      [else
+       (define parsed (parse-literal (unwrap-optional (schema-parameter-type parameter))
+                                     text))
+       (if (app-error? parsed)
+           parsed
+           (hash-set input key parsed))]))
   (let loop ([rest arguments] [input (hash)])
     (cond
       [(null? rest) input]
@@ -121,21 +135,31 @@
              (if (app-error? loaded)
                  loaded
                  (loop (cddr rest) (hash-merge input loaded)))))]
+      ;; Flag spelling: `--key=value` or `--key value`.
+      [(string-prefix? (car rest) "--")
+       (define split (string-split (substring (car rest) 2) "=" #:trim? #f))
+       (cond
+         [(or (< (length split) 2) (string=? (car split) ""))
+          (if (or (null? (cdr rest)) (not (string? (cadr rest))))
+              (usage-error "~a needs a value" "argument" (car rest))
+              (let ([next (with-parameter input (car split) (cadr rest))])
+                (if (app-error? next)
+                    next
+                    (loop (cddr rest) next))))]
+         [else
+          (let ([next (with-parameter input (car split) (string-join (cdr split) "="))])
+            (if (app-error? next)
+                next
+                (loop (cdr rest) next)))])]
       [else
        (define argument (car rest))
        (define split (string-split argument "=" #:trim? #f))
        (if (or (< (length split) 2) (string=? (car split) ""))
            (usage-error "expected key=value or --in file" "argument" argument)
-           (let* ([key (car split)]
-                  [text (string-join (cdr split) "=")]
-                  [parameter (hash-ref parameters key #f)])
-             (if (not parameter)
-                 (usage-error "unknown parameter" "parameter" key)
-                 (let ([parsed (parse-literal (unwrap-optional (schema-parameter-type parameter))
-                                              text)])
-                   (if (app-error? parsed)
-                       parsed
-                       (loop (cdr rest) (hash-set input key parsed)))))))])))
+           (let ([next (with-parameter input (car split) (string-join (cdr split) "="))])
+             (if (app-error? next)
+                 next
+                 (loop (cdr rest) next))))])))
 
 (define (operations-cli table
                        argv

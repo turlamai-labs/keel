@@ -118,6 +118,17 @@
   (check-equal? code exit-ok)
   (check-equal? result 3.0))
 
+;; The flag spellings mean the same as key=value.
+(let-values ([(code result) (run->json "greet" "--name" "Hello World" "--loud=true")])
+  (check-equal? code exit-ok)
+  (check-equal? result "HELLO WORLD"))
+(let-values ([(code result) (run->json "add" "--a" "2" "--b" "0.5")])
+  (check-equal? code exit-ok)
+  (check-equal? result 2.5))
+(let-values ([(code result) (run->json "greet" "name=a=b" "--loud" "false")])
+  (check-equal? code exit-ok)
+  (check-equal? result "a=b"))
+
 ;; Compound arguments are JSON text; references resolve against the schema.
 (let-values ([(code result) (run->json "tags" "tags=[\"a\",\"b\"]")])
   (check-equal? code exit-ok)
@@ -147,6 +158,8 @@
 (check-equal? (usage-code "greet" "name=1" "loud=maybe") exit-usage-error)
 (check-equal? (usage-code "greet" "nope=1") exit-usage-error)
 (check-equal? (usage-code "greet" "plain") exit-usage-error)
+(check-equal? (usage-code "greet" "--nope" "1") exit-usage-error)
+(check-equal? (usage-code "greet" "--name") exit-usage-error)
 (check-equal? (usage-code "add" "a=1.5" "b=1") exit-usage-error)
 (check-equal? (usage-code "tags" "tags=not json") exit-usage-error)
 (check-equal? (usage-code "no-such-operation") exit-usage-error)

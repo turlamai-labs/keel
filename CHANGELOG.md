@@ -10,6 +10,9 @@ contract version is governed separately by the compatibility rules in
 
 ### Added
 
+- `keel/cli` accepts `--key value` and `--key=value` as well as `key=value`,
+  so a flag style that scripts already use keeps working against the same
+  operation table.
 - Add `keel/check`: value checking against schema types. Records are closed,
   optional fields may be absent, references resolve against one app schema,
   and the first mismatch reports its path and expected type.
