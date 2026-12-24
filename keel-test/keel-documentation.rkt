@@ -65,7 +65,7 @@
 ;; Downstream workflow dispatch must use the current GitHub owner.
 (define contributor-guide
   (file->string (build-path repository-root "CONTRIBUTING.md")))
-(for ([owner '("turlamai/rivet" "turlamai/glaze")])
+(for ([owner '("turlamai-labs/rivet" "turlamai-labs/glaze")])
   (check-true (string-contains? contributor-guide owner)
               (format "downstream release handoff must reference ~a" owner)))
 (check-false

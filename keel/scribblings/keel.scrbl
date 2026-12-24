@@ -199,8 +199,8 @@ operating against @racket[new] under the documented wire rules.}
 
 The normative wire contract, including the tag table and the compatibility
 discipline, is
-@hyperlink["https://github.com/turlamai/keel/blob/main/docs/contract-v1.md"]{docs/contract-v1.md}
-in the repository. @hyperlink["https://github.com/turlamai/keel"]{github.com/turlamai/keel}
+@hyperlink["https://github.com/turlamai-labs/keel/blob/main/docs/contract-v1.md"]{docs/contract-v1.md}
+in the repository. @hyperlink["https://github.com/turlamai-labs/keel"]{github.com/turlamai-labs/keel}
 hosts the source, the golden corpus, and the issue tracker;
 @hyperlink["https://keel.jrtx.site/"]{keel.jrtx.site} is the contract homepage.
 Rivet and Glaze embed this contract behind their own transport envelopes.
@@ -229,7 +229,7 @@ and signed manifest formats remain outside this module.
 Pure predicates for future common update manifests: @racket[update-version-range?],
 @racket[update-artifact-sha256?], @racket[update-artifact-size?],
 @racket[update-artifact-identity?], and @racket[unique-update-artifact-identities?].
-See @hyperlink["https://github.com/turlamai/keel/blob/main/docs/update-contract.md"]{the validation contract}
+See @hyperlink["https://github.com/turlamai-labs/keel/blob/main/docs/update-contract.md"]{the validation contract}
 for argument shapes and legacy compatibility constraints. These predicates do
 not authenticate updates or change either consumer's existing manifest format.
 

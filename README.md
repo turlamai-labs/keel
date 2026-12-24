@@ -2,7 +2,7 @@
 
 **English** · [中文](README.zh-CN.md)
 
-[![CI](https://github.com/turlamai/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai/keel?label=version)](https://github.com/turlamai/keel/releases/latest)
+[![CI](https://github.com/turlamai-labs/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai-labs/keel?label=version)](https://github.com/turlamai-labs/keel/releases/latest)
 
 `keel` is the application contract shared by Racket runtimes,
 independent of UI frameworks, platforms, and transports. It gives native-rendered and WebView-rendered stacks
@@ -17,15 +17,15 @@ RVT1 and its WinUI 3 / SwiftUI-AppKit / GTK4 hosts; Glaze keeps GLZ1 and its
 native WebView adapters.
 
 Permit and Commerce are deliberately outside this dependency chain. Products
-may compose [Permit](https://github.com/turlamai/permit) beside Rivet or Glaze
+may compose [Permit](https://github.com/turlamai-labs/permit) beside Rivet or Glaze
 for signed commercial rights and add
-[Commerce](https://github.com/turlamai/commerce) when they need online sales
+[Commerce](https://github.com/turlamai-labs/commerce) when they need online sales
 orchestration. Permit does not depend on Keel or either framework; Commerce's
 headless core does not use Keel. The canonical five-repository graph,
 ownership rules, and release order live in the
 [family architecture](docs/family-architecture.md). The sibling runtimes are
-[Rivet](https://github.com/turlamai/rivet) and
-[Glaze](https://github.com/turlamai/glaze).
+[Rivet](https://github.com/turlamai-labs/rivet) and
+[Glaze](https://github.com/turlamai-labs/glaze).
 
 ## Start here
 
@@ -46,7 +46,7 @@ raco pkg install --auto keel
 To install straight from this repository instead:
 
 ```sh
-raco pkg install --auto --name keel https://github.com/turlamai/keel.git
+raco pkg install --auto --name keel https://github.com/turlamai-labs/keel.git
 ```
 
 Then values round-trip through one canonical encoding:
@@ -143,11 +143,11 @@ versions and error taxonomies.
 ## Published package install status
 
 The [official Racket package catalog](https://pkgs.racket-lang.org/package/keel)
-was corrected to `https://github.com/turlamai/keel.git#main` on
+was corrected to `https://github.com/turlamai-labs/keel.git#main` on
 2026-10-29. The package page links the current official build transcript;
 treat that transcript as authoritative rather than a test count copied here.
 The [catalog release gate](docs/package-catalog-release.md) guards against
-regressions; [issue #8](https://github.com/turlamai/keel/issues/8)
+regressions; [issue #8](https://github.com/turlamai-labs/keel/issues/8)
 tracks the separate Rivet/Glaze downstream rerun evidence.
 
 ## Development

@@ -21,7 +21,7 @@ Tests live in the private `keel-test/` collection. Never put test modules in a
 top-level `tests/` directory: that collection name is shared by every installed
 package, and two packages claiming the same module path cannot coexist (the
 `tests/documentation` collision with rivet v0.11.0 broke every downstream
-install — see [REPOSITORY-LAYOUT-STANDARD](https://github.com/turlamai/turlamai.github.io/blob/master/docs/REPOSITORY-LAYOUT-STANDARD.md)).
+install — see [REPOSITORY-LAYOUT-STANDARD](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/REPOSITORY-LAYOUT-STANDARD.md)).
 Keel keeps the `keel-` module prefix as defense in depth;
 `keel-test/keel-collection-names.rkt` enforces it.
 
@@ -47,7 +47,7 @@ The official package record was corrected on 2026-10-29; the package
 page links the current Racket 9.3 build/test transcript. Treat that
 transcript as authoritative instead of a test count copied into docs.
 See [the catalog release gate](docs/package-catalog-release.md) for
-fresh by-name install checks. [Issue #8](https://github.com/turlamai/keel/issues/8)
+fresh by-name install checks. [Issue #8](https://github.com/turlamai-labs/keel/issues/8)
 tracks rerunning previously blocked Rivet/Glaze consumer suites.
 Do not vendor or bypass published Keel dependencies.
 
@@ -62,8 +62,8 @@ Do not vendor or bypass published Keel dependencies.
    changes are validated against consumers immediately instead of at their
    next update:
 
-       gh workflow run family-compat.yml -R turlamai/rivet
-       gh workflow run family-compat.yml -R turlamai/glaze
+       gh workflow run family-compat.yml -R turlamai-labs/rivet
+       gh workflow run family-compat.yml -R turlamai-labs/glaze
 
 5. Watch both runs; a red downstream run outranks new work. Record the catalog
    gate run and the two downstream
@@ -76,4 +76,4 @@ or hostile.
 
 ## Documentation languages
 
-Use English for default public docs and preserve complete Chinese README and onboarding paths. Keep examples, supported-platform limits, troubleshooting and privacy/security promises consistent in the same change. Preserve identifiers and copyable commands; technical protocols have one normative English source, not separate language implementations. See the [family documentation language policy](https://github.com/turlamai/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md) for scope and review checks.
+Use English for default public docs and preserve complete Chinese README and onboarding paths. Keep examples, supported-platform limits, troubleshooting and privacy/security promises consistent in the same change. Preserve identifiers and copyable commands; technical protocols have one normative English source, not separate language implementations. See the [family documentation language policy](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md) for scope and review checks.

@@ -32,8 +32,8 @@ jobs:
             echo "::error::Published keel catalog source is retired. Update the official package metadata before release. See issue #8."
             exit 1
           fi
-          if ! grep -Fq 'https://github.com/turlamai/keel.git' catalog-output.txt; then
-            echo "::error::Published keel catalog source does not identify the canonical turlamai/keel.git repository."
+          if ! grep -Fq 'https://github.com/turlamai-labs/keel.git' catalog-output.txt; then
+            echo "::error::Published keel catalog source does not identify the canonical turlamai-labs/keel.git repository."
             exit 1
           fi
       - name: Install Keel by official package name in a fresh runner

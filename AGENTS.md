@@ -59,12 +59,12 @@ trigger the downstream compatibility suites the same day so contract changes
 are validated against consumers immediately instead of at their next update:
 
 ```bash
-gh workflow run family-compat.yml -R turlamai/rivet
-gh workflow run family-compat.yml -R turlamai/glaze
+gh workflow run family-compat.yml -R turlamai-labs/rivet
+gh workflow run family-compat.yml -R turlamai-labs/glaze
 ```
 
 The [official Racket package catalog](https://pkgs.racket-lang.org/package/keel)
-was corrected to `https://github.com/turlamai/keel.git#main` on
+was corrected to `https://github.com/turlamai-labs/keel.git#main` on
 2026-10-29. The package page links the current build transcript; do not
 copy a test count into guidance that changes on every push.
 Continue enforcing the [catalog release gate](docs/package-catalog-release.md);
@@ -85,15 +85,15 @@ agent-to-agent handoff.
 
 ## Portfolio placement
 
-This is open-source infrastructure under the repository's existing LICENSE, not a product paywall or pricing authority. Portfolio decisions live in [PORTFOLIO](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md); product-specific commercial rules stay in the product repository.
+This is open-source infrastructure under the repository's existing LICENSE, not a product paywall or pricing authority. Portfolio decisions live in [PORTFOLIO](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md); product-specific commercial rules stay in the product repository.
 
 ## Product delivery coordination
 
-The [family delivery standard](https://github.com/turlamai/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md) governs evidence and product handoff.
+The [family delivery standard](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md) governs evidence and product handoff.
 Keep the implementation queue in `docs/family-architecture.md` and preserve this library's domain
 boundary. Products own interaction meaning, commercial policy and user data;
 do not add those policies to a framework facade.
 
 ## Documentation languages
 
-Default public entry points and technical references are English. Maintain complete Chinese README/getting-started user paths with reciprocal links; preserve commands, API names and protocol semantics. Update both languages when a public user path changes. Technical references remain one normative source; Chinese guides explain and link to them. Follow the [family language policy](https://github.com/turlamai/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md). Historical internal notes need not all be translated.
+Default public entry points and technical references are English. Maintain complete Chinese README/getting-started user paths with reciprocal links; preserve commands, API names and protocol semantics. Update both languages when a public user path changes. Technical references remain one normative source; Chinese guides explain and link to them. Follow the [family language policy](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md). Historical internal notes need not all be translated.
