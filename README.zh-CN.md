@@ -2,14 +2,14 @@
 
 [English](README.md) · **中文**
 
-[![CI](https://github.com/turlamai/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai/keel?label=version)](https://github.com/turlamai/keel/releases/latest)
+[![CI](https://github.com/turlamai-labs/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai-labs/keel?label=version)](https://github.com/turlamai-labs/keel/releases/latest)
 
 `keel` 是 Racket 运行时共享的应用契约，独立于 UI 框架、平台和传输机制。它为原生渲染与 WebView 渲染的技术栈提供同一个小型值模型、同一种规范字节编码、同一种结构化错误形态、同一套生命周期词汇、同一套传输中立的 schema 词汇，以及同一个兼容性语料库。契约主页见
 [keel.jrtx.site](https://keel.jrtx.site/)。
 
 本包刻意**不**负责 UI 控件、传输帧、进程嵌入、HTTP、WebView 消息或平台策略。Rivet 保留 RVT1 及其 WinUI 3 / SwiftUI-AppKit / GTK4 宿主；Glaze 保留 GLZ1 及其原生 WebView 适配器。
 
-Permit 与 Commerce 被刻意排除在这条依赖链之外。产品可以在 Rivet 或 Glaze 旁边组合 [Permit](https://github.com/turlamai/permit) 以获得签名商业授权，并在需要在线销售编排时加入 [Commerce](https://github.com/turlamai/commerce)。Permit 不依赖 Keel 或任一框架；Commerce 的无头核心不使用 Keel。权威的五仓库依赖图、所有权规则与发布顺序见[家族架构](docs/family-architecture.md)。两个兄弟运行时是 [Rivet](https://github.com/turlamai/rivet) 与 [Glaze](https://github.com/turlamai/glaze)。
+Permit 与 Commerce 被刻意排除在这条依赖链之外。产品可以在 Rivet 或 Glaze 旁边组合 [Permit](https://github.com/turlamai-labs/permit) 以获得签名商业授权，并在需要在线销售编排时加入 [Commerce](https://github.com/turlamai-labs/commerce)。Permit 不依赖 Keel 或任一框架；Commerce 的无头核心不使用 Keel。权威的五仓库依赖图、所有权规则与发布顺序见[家族架构](docs/family-architecture.md)。两个兄弟运行时是 [Rivet](https://github.com/turlamai-labs/rivet) 与 [Glaze](https://github.com/turlamai-labs/glaze)。
 
 ## 使用入口
 
@@ -28,7 +28,7 @@ raco pkg install --auto keel
 也可以直接从本仓库安装：
 
 ```sh
-raco pkg install --auto --name keel https://github.com/turlamai/keel.git
+raco pkg install --auto --name keel https://github.com/turlamai-labs/keel.git
 ```
 
 安装后，值经由同一种规范编码往返：
@@ -111,10 +111,10 @@ Keel 0.4 新增可选模块 `keel/semver`、`keel/update-contract`、
 
 **2026-10-29 官方包目录已经修复**：
 [Keel 官方记录](https://pkgs.racket-lang.org/package/keel)
-现指向 `https://github.com/turlamai/keel.git#main`；当前构建结果以包页面
+现指向 `https://github.com/turlamai-labs/keel.git#main`；当前构建结果以包页面
 链接的官方 transcript 为准，本文不再复制会随提交变化的测试数量。
 [包目录验收门禁](docs/package-catalog-release.md)继续防止再次失效；
-[Issue #8](https://github.com/turlamai/keel/issues/8)
+[Issue #8](https://github.com/turlamai-labs/keel/issues/8)
 尚须记录 Rivet/Glaze 下游环境复验结果，而不是要求再次修改包目录。
 
 ## 开发

@@ -52,13 +52,13 @@ fulfilment policy, but it does not invent a product's feature model. A mature id
 
 ## Commercial deployment and customer lifecycle
 
-Foundation 2.0 (tracked by turlamai/keel#28) retains these five independently versioned repositories. Do not introduce separate identity, customer portal or notification repositories without demonstrated independent reuse and lower total maintenance cost.
+Foundation 2.0 (tracked by turlamai-labs/keel#28) retains these five independently versioned repositories. Do not introduce separate identity, customer portal or notification repositories without demonstrated independent reuse and lower total maintenance cost.
 
 Commerce retains its headless domain core and adds an optional modular commercial application layer: customer mapping, authenticated customer portal, product catalog, order and rights recovery, notification jobs, operator views and reconciliation. These are logical modules, not mandatory microservices. Keep signing authority and provider credentials separately protected. A mature identity provider owns authentication; Commerce maps verified issuer/subject pairs to stable opaque customer IDs. Email is mutable contact information, never an ownership key. No custom authentication protocol.
 
 Product services own their data and product-specific credentials. A customer portal may initiate recovery through an authenticated, audience-bound, expiring, single-use authorization; the product verifies and atomically redeems it and rotates its own credentials. Never infer ownership from an unverified contact, order number or browser payment return. Legacy migration requires proof of existing account control plus verified identity; unsupported historical cases remain exceptional manual recovery.
 
-Publy is the initial commercial pilot (turlamai/commerce#82, turlamai/publy#124). Preserve existing account IDs, bindings, rights and business data during migration. Other products remain non-commercial until separately approved. Free local and self-hosted use must not acquire a mandatory hosted identity dependency.
+Publy is the initial commercial pilot (turlamai-labs/commerce#82, turlamai-labs/publy#124). Preserve existing account IDs, bindings, rights and business data during migration. Other products remain non-commercial until separately approved. Free local and self-hosted use must not acquire a mandatory hosted identity dependency.
 
 Release evidence includes customer isolation, replay and concurrent recovery, provider reconciliation, outage behavior, durable retries, redacted audit, backup/restore and staging acceptance. Fixture tests do not establish real merchant admission or production readiness. Existing offline credentials retain their documented semantics. Do not open checkout until existing product and provider gates pass.
 
