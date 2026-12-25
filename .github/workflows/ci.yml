@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         racket: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -33,6 +33,48 @@ jobs:
           distribution: full
           variant: CS
           version: ${{ matrix.racket }}
+      - name: Install package
+        run: raco pkg install --auto --no-docs --name keel --link
+      - name: Test
+        run: raco test -p keel
+      - name: Build documentation
+        # Documentation is platform independent; retain Racket 9.0 + 9.3 checks.
+        if: matrix.os == 'ubuntu-latest'
+        run: raco setup --doc-index --check-pkg-deps --pkgs keel
+      - name: Assert the manual renders to a real artifact
+        # setup exiting zero is necessary but not sufficient; pin the HTML output.
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          raco scribble ++xref-in setup/xref load-collections-xref \
+            --htmls --dest "$RUNNER_TEMP/keel-docs" keel/scribblings/keel.scrbl
+          test -s "$RUNNER_TEMP/keel-docs/keel/index.html"
+
+
+  # Hosted macOS minutes are exhausted on the free plan. The macOS leg runs on
+  # the organization's Apple-silicon self-hosted runner, never for fork pull requests.
+  test-macos:
+    timeout-minutes: 20
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    strategy:
+      fail-fast: false
+      matrix:
+        racket: ["9.0", "9.3"]
+    runs-on: [self-hosted, macos-vmpal]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
+      # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
+      - name: Select Racket ${{ matrix.racket }}
+        shell: bash
+        run: echo "$HOME/tools/racket-${{ matrix.racket }}/bin" >> "$GITHUB_PATH"
+      # The runner's Racket installation persists between jobs; drop the package
+      # of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" keel 2>/dev/null || true
+          done
       - name: Install package
         run: raco pkg install --auto --no-docs --name keel --link
       - name: Test
