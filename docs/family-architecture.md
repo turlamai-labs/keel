@@ -1,4 +1,4 @@
-# TuringLambdaAI family architecture
+# TurLamAI family architecture
 
 This document is the canonical coordination contract for Keel, Rivet, Glaze,
 Permit, and Commerce. Its location in the Keel repository is a documentation
