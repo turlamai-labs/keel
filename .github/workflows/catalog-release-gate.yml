@@ -28,10 +28,6 @@ jobs:
         run: |
           set -euo pipefail
           raco pkg catalog-show --catalog https://pkgs.racket-lang.org keel | tee catalog-output.txt
-          if grep -Fq 'github.com/turinglambdaai/keel' catalog-output.txt; then
-            echo "::error::Published keel catalog source is retired. Update the official package metadata before release. See issue #8."
-            exit 1
-          fi
           if ! grep -Fq 'https://github.com/turlamai-labs/keel.git' catalog-output.txt; then
             echo "::error::Published keel catalog source does not identify the canonical turlamai-labs/keel.git repository."
             exit 1

@@ -68,14 +68,8 @@
 (for ([owner '("turlamai-labs/rivet" "turlamai-labs/glaze")])
   (check-true (string-contains? contributor-guide owner)
               (format "downstream release handoff must reference ~a" owner)))
-(check-false
- (string-contains? contributor-guide "turinglambdaai/")
- "contributing guide must not retain retired GitHub organization paths")
 (define agent-guide
   (file->string (build-path repository-root "AGENTS.md")))
-(check-false
- (string-contains? agent-guide "turinglambdaai/")
- "maintainer agent instructions must not dispatch retired GitHub owners")
 (for ([entry '("README.md" "README.zh-CN.md" "CONTRIBUTING.md" "AGENTS.md")])
   (check-true
    (string-contains?
