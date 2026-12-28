@@ -49,6 +49,15 @@ jobs:
           if [ -d "$HOME/tools/openssl/bin" ]; then
             echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
           fi
+      # The shared macOS runner's Racket installation persists between jobs;
+      # drop the package of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" keel 2>/dev/null || true
+          done
       - name: Install package
         run: raco pkg install --auto --no-docs --name keel --link
       - name: Test
