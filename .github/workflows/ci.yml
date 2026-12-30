@@ -48,7 +48,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           raco scribble ++xref-in setup/xref load-collections-xref \
-            --htmls --dest "$RUNNER_TEMP/keel-docs" keel/scribblings/keel.scrbl
+            --htmls --dest "$RUNNER_TEMP/keel-docs" keel-doc/scribblings/keel.scrbl
           test -s "$RUNNER_TEMP/keel-docs/keel/index.html"
 
   update-signature-fixture:
